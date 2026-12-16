@@ -1,17 +1,32 @@
 {
-  "name": "api",
-  "version": "0.0.0",
+  "name": "node-backend",
+  "version": "2.0.0",
+  "description": "Tasks REST API (Express 5) that pairs with ReactFrontend",
   "private": true,
-  "scripts": {
-    "start": "node ./bin/www"
+  "type": "module",
+  "main": "src/server.js",
+  "engines": {
+    "node": ">=22"
   },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/rogerrobertson-ops/NodeBackend.git"
+  },
+  "license": "MIT",
+  "author": "Roger Robertson",
   "dependencies": {
-    "cookie-parser": "~1.4.3",
-    "cors": "^2.8.4",
-    "debug": "~2.6.9",
-    "express": "~4.16.0",
-    "http-errors": "~1.6.2",
-    "jade": "~1.11.0",
-    "morgan": "~1.9.0"
+    "cors": "^2.8.6",
+    "express": "^5.3.0",
+    "helmet": "^9.0.0",
+    "pino": "^10.4.0",
+    "pino-http": "^11.0.0"
+  },
+  "devDependencies": {
+    "supertest": "^7.3.2"
   }
 }
