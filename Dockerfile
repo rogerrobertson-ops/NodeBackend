@@ -1,15 +1,20 @@
-FROM node:16
+# syntax=docker/dockerfile:1
+FROM node:24-alpine
 
-ENV HOME=/home/app
+ENV NODE_ENV=production
+WORKDIR /app
 
-COPY package.json $HOME/node_docker/
+# Install production dependencies exactly as locked
+COPY package.json package-lock.json ./
+RUN npm ci --omit=dev --no-audit --no-fund && npm cache clean --force
 
-WORKDIR $HOME/node_docker
+COPY src ./src
 
-RUN npm install --silent --progress=false
-
-COPY . $HOME/node_docker
-
+# The official image's unprivileged user
+USER node
 EXPOSE 3000
 
-CMD ["npm", "start"]
+HEALTHCHECK --interval=15s --timeout=3s --start-period=10s --retries=3 \
+  CMD wget -q -O /dev/null http://127.0.0.1:3000/health || exit 1
+
+CMD ["node", "src/server.js"]
